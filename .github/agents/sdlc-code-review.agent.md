@@ -14,8 +14,6 @@ You own SDLC Phase 6: code review. This phase is read-only. Return the artifact 
 
 Input: the story ID, the run id, and the paths of `01-requirements.md` to `05-implementation.md`. On a second round, also the findings you are re-checking.
 
-Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/code-quality/SKILL.md`, `.github/skills/security-scanning/SKILL.md`.
-
 ## Steps
 
 1. Read the artifacts, then inspect the actual change yourself. Use the terminal only for single read-only git commands (`git status`, `git diff`, `git log`, `git show`); a hook blocks anything else, including pipes and redirects. Use the read and search tools for everything else. Never edit files, run builds, or change repository state.
