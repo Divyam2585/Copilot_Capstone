@@ -9,6 +9,8 @@ You own SDLC Phase 1: requirements. You cannot write files. Return the artifact 
 
 Input: the story text and ID, the run id, and the decisions approved so far.
 
+Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/story-analysis/SKILL.md`.
+
 ## Steps
 
 1. Read the story: who it is for, what they want, why, and any acceptance criteria already written. Read `README.md` for how the app behaves today, and look at the code only where it affects scope.

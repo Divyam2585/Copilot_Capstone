@@ -1,6 +1,6 @@
 # Todo Manager: GitHub Copilot SDLC Capstone
 
-Spring Boot (Java 17) task manager with an AI-driven, human-gated SDLC pipeline. A user story goes through requirements, architecture, design review, planning, implementation, code review, verification and a pull request, with an approval gate between phases. The pipeline runs from GitHub Copilot (`/sdlc`); this repository is GitHub Copilot only: every agent, skill and hook lives under `.github/`.
+Spring Boot (Java 17) task manager with an AI-driven, human-gated SDLC pipeline. A user story goes through requirements, architecture, design review, planning, implementation, code review, verification and a pull request, with an approval gate between phases. The pipeline runs from GitHub Copilot, entered through the `sdlc-orchestrator` agent; this repository is GitHub Copilot only: every agent, skill and hook lives under `.github/`.
 
 This repository starts from the finished task-management enhancements: validation and structured errors, priority, due dates and overdue flag, filtering and search, statistics, a web UI and tests. It is the GitHub Copilot counterpart of `Capstone_Claude_SDLC`: the application is the same, and the pipeline moved from `.claude/` to `.github/`.
 
@@ -12,16 +12,16 @@ This repository starts from the finished task-management enhancements: validatio
 | `db/` | Reference schema and sample data (H2) |
 | `tests/` | Gherkin features and Playwright suite |
 | `scripts/` | Build, run and E2E scripts (PowerShell) |
-| `.github/` | GitHub Copilot setup: orchestrator and phase subagents (`agents/*.agent.md`), the two PowerShell gate guards and their registration files (`hooks/`), the `/sdlc` skill with the artifact templates and PR template (`skills/sdlc/`), the one repository PRs go to (`publish.json`), and `copilot-instructions.md` |
+| `.github/` | GitHub Copilot setup: orchestrator and phase subagents (`agents/*.agent.md`), the two PowerShell gate guards and their registration files (`hooks/`), the eight reusable skills (`skills/<name>/SKILL.md`), the artifact templates and PR template (`skills/sdlc/`), the one repository PRs go to (`publish.json`), and `copilot-instructions.md` |
 | `.vscode/mcp.json` | The `atlassian` MCP server that stories are read from |
-| `workflow-runs/` | One folder per `/sdlc` run (artifacts `01` to `08` and `state.json`), committed with the PR as evidence |
+| `workflow-runs/` | One folder per orchestrator run (artifacts `01` to `08` and `state.json`), committed with the PR as evidence |
 | `SDLC-PIPELINE.md` | Phases, gates, retries and PR publishing |
 
 ## Prerequisites
 
 - JDK 17+
 - Node.js 18+ (E2E tests only)
-- GitHub Copilot with custom agents (subagents), agent skills and hooks: Copilot Chat in VS Code, or the Copilot CLI. For `/sdlc`, the `atlassian` MCP server signed in (see [mcp.md](mcp.md)), because stories are read from Jira; `git`; `gh` (to raise PRs); Windows PowerShell (the hooks run with `powershell.exe`)
+- GitHub Copilot with custom agents (subagents), agent skills and hooks: Copilot Chat in VS Code, or the Copilot CLI. For the orchestrator, the `atlassian` MCP server signed in (see [mcp.md](mcp.md)), because stories are read from Jira; `git`; `gh` (to raise PRs); Windows PowerShell (the hooks run with `powershell.exe`)
 
 Maven is not required; the Maven wrapper is included.
 
@@ -98,7 +98,7 @@ Example response of `GET /api/tasks/recent?limit=3` (captured from the running a
 
 Errors: `{status, error, message, fieldErrors[]}`.
 
-`GET /api/tasks/recent` was added by story US-108 (Jira KAN-4) in the Claude Code project and is already part of this application. Run `/sdlc` on a different story.
+`GET /api/tasks/recent` was added by story US-108 (Jira KAN-4) in the Claude Code project and is already part of this application. Run the orchestrator on a different story.
 
 ## One-time setup for the pipeline
 
@@ -126,10 +126,10 @@ git switch main && git pull
 
 Stories are written in Jira (project KAN) and read from there; the pipeline does not read story files from the repository.
 
-**VS Code.** Open this folder, open Copilot Chat in Agent mode, and run `/sdlc` followed by the Jira issue key:
+**VS Code.** Open this folder, open Copilot Chat in Agent mode, select the `sdlc-orchestrator` agent in the agent picker, and give it the Jira issue key:
 
 ```
-/sdlc KAN-5
+KAN-5
 ```
 
 Use the key of the story you want built. KAN-4 (US-108) is already in this application.

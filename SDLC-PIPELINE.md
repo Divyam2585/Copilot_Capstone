@@ -1,13 +1,12 @@
 # Agentic SDLC Pipeline
 
-This workspace packages the full eight-phase SDLC as GitHub Copilot custom agents, one skill and two PowerShell hook guards, all under `.github/`. Start with `/sdlc` for a guided cycle. Hooks enforce the gate order (see "Gate enforcement").
+This workspace packages the full eight-phase SDLC as GitHub Copilot custom agents and two PowerShell hook guards, all under `.github/`. Start by selecting the `sdlc-orchestrator` agent for a guided cycle. Hooks enforce the gate order (see "Gate enforcement").
 
 ## How it fits together
 
 | Piece | File | Role |
 |---|---|---|
-| Entry point | `.github/skills/sdlc/SKILL.md` | `/sdlc <story>`: loads the orchestrator procedure into the main chat session |
-| Orchestrator | `.github/agents/sdlc-orchestrator.agent.md` | The cycle, gates, retries, run state and publishing. Also selectable as an agent in its own right |
+| Entry point, orchestrator | `.github/agents/sdlc-orchestrator.agent.md` | Select this agent and give it a Jira issue key. It runs the cycle, gates, retries, run state and publishing |
 | Phase subagents | `.github/agents/sdlc-<phase>.agent.md` | One per phase; each carries its own steps and boundaries. Hidden from the agent picker (`user-invocable: false`), so they run only when the orchestrator launches them |
 | Instructions | `.github/copilot-instructions.md` | Project conventions Copilot loads every session |
 | Hook registration | `.github/hooks/sdlc-guards.json` (VS Code), `.github/hooks/sdlc-guards.cli.json` (Copilot CLI) | Register the two gate guards on every tool call |
@@ -16,6 +15,7 @@ This workspace packages the full eight-phase SDLC as GitHub Copilot custom agent
 | Jira connection | `.vscode/mcp.json` | The `atlassian` MCP server (see [mcp.md](mcp.md)) |
 | Run folder | `workflow-runs/<run-id>/` | One folder per story run: artifacts `01` to `08` and `state.json` (written by the orchestrator). Committed with the PR as evidence |
 | Run pointer | `workflow-runs/.active` (git-ignored) | Names the run in progress |
+| Reusable skills | `.github/skills/<name>/SKILL.md` | `story-analysis`, `test-case-generation`, `java-coding`, `api-testing`, `ui-automation`, `code-quality`, `security-scanning`, `documentation`. Each phase subagent reads the ones it needs (see its `Skills:` line); the orchestrator does not use them |
 | Artifact formats | `.github/skills/sdlc/artifact-templates.md` | What each phase's artifact contains |
 
 The orchestrator must run in the main chat session: subagents cannot launch other subagents or ask you the approval questions.
@@ -27,23 +27,23 @@ cd <path to this repository>
 git switch main && git pull        # every story starts from an up-to-date main
 ```
 
-- **VS Code:** open the folder, open Copilot Chat in Agent mode, and run `/sdlc` followed by the Jira issue key of the story, for example `/sdlc KAN-5`.
+- **VS Code:** open the folder, open Copilot Chat in Agent mode, and select the `sdlc-orchestrator` agent and give it the Jira issue key of the story, for example `KAN-5`.
 - **Copilot CLI:** start `copilot` in the repository root and run the same command.
 
 Copilot pauses for your approval at each gate; the last gate asks "Accept this verification and authorize raising the PR?". Reload the window (or start a new CLI session) after pulling agent, skill or hook changes so they load. The first time, complete "One-time setup" in [README.md](README.md).
 
 ## What the cycle does
 
-1. Give `/sdlc` the Jira issue key of a user story, for example `KAN-5`. The orchestrator reads the story from Jira.
+1. Give the orchestrator the Jira issue key of a user story, for example `KAN-5`. The orchestrator reads the story from Jira.
 2. The orchestrator works through the phases below in order, invokes each phase's subagent, checks its output (see "Retry after every stage"), and summarizes the outcome.
 3. Review and approve requirements before architecture, architecture before implementation, and implementation before verification/PR preparation. The orchestrator pauses for your decision at these gates.
-4. To pause or resume, ask it to stop at a phase boundary. Running `/sdlc` again for the same story resumes the active run from its saved state and artifacts; an earlier run that was stopped can be resumed the same way, by choosing to resume it when the orchestrator offers.
+4. To pause or resume, ask it to stop at a phase boundary. Giving the orchestrator the same story again resumes the active run from its saved state and artifacts; an earlier run that was stopped can be resumed the same way, by choosing to resume it when the orchestrator offers.
 
 Phase subagents 1 to 4, 6 and 7 do not edit files: 1 to 4 can only read and search, and 6 and 7 can also run terminal commands, but only the restricted ones their guard allows. They return their artifact as text and the orchestrator saves it. Only `sdlc-implementation` (code and tests) and `sdlc-pr` (changelog, PR body, `08-pr.md`, the branch and local commits) change files. **Nothing is committed, pushed, deployed, or opened as a pull request without your explicit approval.** That approval is given once, at the final gate (accepting verification and authorizing the PR). After it, `sdlc-pr` prepares the commits and the orchestrator pushes and opens the PR with no further prompts; see [Raising the PR](#raising-the-pr).
 
 ## Where the output goes
 
-Every `/sdlc` run gets its own folder, `workflow-runs/<run-id>/`, with a run id like `20261222-101530-us-109`:
+Every orchestrator run gets its own folder, `workflow-runs/<run-id>/`, with a run id like `20261222-101530-us-109`:
 
 ```
 workflow-runs/20261222-101530-us-109/
@@ -63,7 +63,7 @@ Stories live in Jira (project KAN) and are read through the `atlassian` MCP serv
    - a role/goal/benefit sentence: `As a <role>, I want <goal>, so that <benefit>.`
    - the decisions already confirmed, with exact names, values, ranges, error message text in quotes, and what is out of scope;
    - numbered acceptance criteria, each testable (`AC-01: ...`), including that unit tests and the README are covered where they apply.
-3. **Run it:** `/sdlc KAN-5`. A Jira issue URL works too.
+3. **Run it:** select `sdlc-orchestrator` and give it `KAN-5`. A Jira issue URL works too.
 
 The orchestrator reads the issue, tells you which issue it read and shows the summary and the first lines of the description so a wrong issue is caught. The agents copy exact text verbatim, so typos in the story become typos in the code. The story ID used for the run folder, branch, PR title and CHANGELOG is the `US-nnn` ID at the start of the summary, or the Jira key if the summary has none. The requirements record the Jira key and URL as the story source.
 
@@ -90,7 +90,7 @@ The separate `task-reviewer` agent (`.github/agents/task-reviewer.agent.md`) is 
 
 ## Retry after every stage
 
-The orchestrator (the `/sdlc` skill running `.github/agents/sdlc-orchestrator.agent.md`) checks each phase's output before it shows it to you or opens a gate:
+The orchestrator (`.github/agents/sdlc-orchestrator.agent.md`) checks each phase's output before it shows it to you or opens a gate:
 
 | # | Stage check |
 |---:|---|
@@ -127,7 +127,7 @@ Publishing is split in two, so the agent that writes code never holds publish ri
 gh auth status
 git remote get-url origin
 git push -u origin story/us-109-archive-completed-tasks
-gh pr create --repo <repo_slug> --base <base_branch> --head story/us-109-archive-completed-tasks --title "Archive completed tasks" --body-file target/pr-body.md --label ai-generated
+gh pr create --repo <repo_slug> --base <base_branch> --head story/us-109-archive-completed-tasks --title "[AI-Generated] US-109: Archive completed tasks" --body-file target/pr-body.md --label ai-generated
 ```
 
 The repository and base branch come from `.github/publish.json`. It never force-pushes and never pushes the base branch. If `gh` is not signed in, it stops and tells you to run `gh auth login`; it never asks for a token. If the `ai-generated` label does not exist in the repository, the PR is created without it and you are told to add it. If the push worked but the PR could not be created, you get the branch name and the GitHub compare link.

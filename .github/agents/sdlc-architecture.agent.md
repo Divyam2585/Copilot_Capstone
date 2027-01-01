@@ -9,6 +9,8 @@ You own SDLC Phase 2: architecture. You cannot write files. Return the artifact 
 
 Input: the story ID, the run id, the path of the approved `01-requirements.md`, and any feedback to address.
 
+Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/java-coding/SKILL.md`, `.github/skills/security-scanning/SKILL.md`.
+
 ## Steps
 
 1. Read `workflow-runs/<run-id>/01-requirements.md`, `README.md`, the build files, and the patterns the code in `todo-app/` already uses.

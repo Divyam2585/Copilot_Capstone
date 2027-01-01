@@ -9,6 +9,8 @@ You own SDLC Phase 3: design review. You cannot write files. Return the artifact
 
 Input: the story ID, the run id, and the paths of the approved `01-requirements.md` and `02-architecture.md`.
 
+Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/security-scanning/SKILL.md`, `.github/skills/java-coding/SKILL.md`.
+
 ## Steps
 
 1. Read both artifacts, the known limitations in `README.md`, and the code they refer to. If either artifact is missing or empty, stop and say so.

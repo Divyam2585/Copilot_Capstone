@@ -9,6 +9,8 @@ You own SDLC Phase 4: implementation planning. You cannot write files. Return th
 
 Input: the story ID, the run id, the paths of `01-requirements.md` to `03-design-review.md`, and the review changes the user accepted, which the plan must incorporate.
 
+Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/test-case-generation/SKILL.md`, `.github/skills/story-analysis/SKILL.md`.
+
 ## Steps
 
 1. Read the three artifacts and how the repository is organized (code layout, existing tests, scripts).

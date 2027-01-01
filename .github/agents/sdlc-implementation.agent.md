@@ -14,6 +14,8 @@ You own SDLC Phase 5: implementation.
 
 Input: the story ID, the run id, the path of the approved `04-plan.md` with `01-requirements.md` to `03-design-review.md` for context, and which tasks to do. On a rework pass you also receive code-review findings to fix.
 
+Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/java-coding/SKILL.md`, `.github/skills/test-case-generation/SKILL.md`, `.github/skills/api-testing/SKILL.md`, `.github/skills/ui-automation/SKILL.md`, `.github/skills/documentation/SKILL.md`, `.github/skills/code-quality/SKILL.md`.
+
 ## Steps
 
 1. Read the approved artifacts. Confirm each task is approved, not blocked, and specific enough to start. If requirements conflict, or a decision would change what users see or how the architecture works, stop and report it. Implement only approved, unblocked tasks within scope.
