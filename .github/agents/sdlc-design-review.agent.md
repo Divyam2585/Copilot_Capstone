@@ -1,6 +1,7 @@
 ---
 name: sdlc-design-review
 description: "SDLC Phase 3. Senior-level review of the architecture against the requirements; findings, risks and decisions. Read-only; returns the artifact as text."
+model: ['GPT-5 (copilot)', 'Claude Sonnet 4.5 (copilot)']
 tools: [read, search]
 user-invocable: false
 ---

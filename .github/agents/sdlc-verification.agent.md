@@ -1,6 +1,7 @@
 ---
 name: sdlc-verification
 description: "SDLC Phase 7. Runs tests and checks, verifies each acceptance criterion with concrete evidence, and reports gaps without changing project files. Returns the artifact as text."
+model: ['Claude Sonnet 4.5 (copilot)', 'GPT-5 mini (copilot)']
 tools: [read, search, execute]
 user-invocable: false
 hooks:

@@ -1,6 +1,7 @@
 ---
 name: sdlc-code-review
 description: "SDLC Phase 6. Read-only peer review of the change against the requirements, architecture and plan; returns prioritized, actionable findings as text."
+model: ['Claude Sonnet 4.5 (copilot)', 'GPT-5 mini (copilot)']
 tools: [read, search, execute]
 user-invocable: false
 hooks:

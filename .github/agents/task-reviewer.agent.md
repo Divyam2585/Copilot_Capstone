@@ -1,6 +1,7 @@
 ---
 name: task-reviewer
 description: "Read-only review of the Todo task manager for correctness, validation, error handling, security, UI behavior, and test coverage. Use for a quick review of task-manager changes outside the full SDLC cycle."
+model: ['Claude Sonnet 4.5 (copilot)', 'GPT-5 mini (copilot)']
 tools: [read, search]
 user-invocable: true
 ---

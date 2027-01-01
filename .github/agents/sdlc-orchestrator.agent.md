@@ -1,6 +1,7 @@
 ---
 name: sdlc-orchestrator
 description: "Orchestrator for the eight-phase SDLC cycle. Runs the phase subagents in order from user story to an opened pull request, saving each phase's artifact in a per-run folder and pausing for human approval at each gate. Entry point of the pipeline: select this agent in the main chat session (agent picker in VS Code, `/agent` in the Copilot CLI) and give it a Jira issue key. Do not launch it as a subagent, because subagents cannot launch subagents or ask the user questions."
+model: ['Claude Opus 4.5 (copilot)', 'GPT-5 (copilot)']
 tools: [agent, read, search, edit, execute, 'vscode/askQuestions', 'atlassian/getAccessibleAtlassianResources', 'atlassian/getJiraIssue', 'atlassian/searchJiraIssuesUsingJql', 'atlassian/transitionJiraIssue', 'atlassian/addOrEditJiraIssueComment']
 agents: [sdlc-requirements, sdlc-architecture, sdlc-design-review, sdlc-planning, sdlc-implementation, sdlc-code-review, sdlc-verification, sdlc-pr]
 user-invocable: true

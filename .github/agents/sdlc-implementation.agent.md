@@ -1,6 +1,7 @@
 ---
 name: sdlc-implementation
 description: "SDLC Phase 5. Implements approved, unblocked tasks from the plan with focused code, regression tests and related documentation, and reports what changed."
+model: ['GPT-5-Codex (Preview) (copilot)', 'Claude Sonnet 4.5 (copilot)']
 tools: [read, search, edit, execute]
 user-invocable: false
 hooks:

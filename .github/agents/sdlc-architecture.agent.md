@@ -1,6 +1,7 @@
 ---
 name: sdlc-architecture
 description: "SDLC Phase 2. Designs the architecture for approved requirements (components, data flow, interfaces, security, risks). Read-only; returns the artifact as text."
+model: ['GPT-5 (copilot)', 'Claude Sonnet 4.5 (copilot)']
 tools: [read, search]
 user-invocable: false
 ---

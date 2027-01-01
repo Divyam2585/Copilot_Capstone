@@ -1,6 +1,7 @@
 ---
 name: sdlc-requirements
 description: "SDLC Phase 1. Turns a user story into functional and non-functional requirements, assumptions, and testable acceptance criteria. Read-only; returns the artifact as text."
+model: ['GPT-5 (copilot)', 'Claude Sonnet 4.5 (copilot)']
 tools: [read, search]
 user-invocable: false
 ---

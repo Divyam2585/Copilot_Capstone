@@ -1,6 +1,7 @@
 ---
 name: sdlc-pr
 description: "SDLC Phase 8. Prepares the pull request from the verified run: changelog entry, PR description, branch and local commits. Never pushes or opens the PR; the orchestrator publishes."
+model: ['GPT-5 mini (copilot)', 'Claude Haiku 4.5 (copilot)']
 tools: [read, search, edit, execute]
 user-invocable: false
 hooks:

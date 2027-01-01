@@ -15,6 +15,7 @@ This workspace packages the full eight-phase SDLC as GitHub Copilot custom agent
 | Jira connection | `.vscode/mcp.json` | The `atlassian` MCP server (see [mcp.md](mcp.md)) |
 | Run folder | `workflow-runs/<run-id>/` | One folder per story run: artifacts `01` to `08` and `state.json` (written by the orchestrator). Committed with the PR as evidence |
 | Run pointer | `workflow-runs/.active` (git-ignored) | Names the run in progress |
+| Models | `model:` in each agent's frontmatter | Orchestrator: powerful reasoning. Requirements, architecture, design review, planning: reasoning-focused. Implementation: coding-focused. Code review, verification, task-reviewer: balanced. PR: fast and efficient. Each lists a fallback that is used if the first model is not available to you. Names must match the model picker in your Copilot; edit them there if not |
 | Reusable skills | `.github/skills/<name>/SKILL.md` | `story-analysis`, `test-case-generation`, `java-coding`, `code-quality`, `security-scanning`. Each phase subagent reads the ones it needs (see its `Skills:` line); the orchestrator does not use them |
 | Artifact formats | `.github/skills/sdlc/artifact-templates.md` | What each phase's artifact contains |
 

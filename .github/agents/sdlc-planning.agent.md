@@ -1,6 +1,7 @@
 ---
 name: sdlc-planning
 description: "SDLC Phase 4. Turns the approved design into a prioritized, dependency-ordered implementation plan with tests and blockers. Read-only; returns the artifact as text."
+model: ['GPT-5 (copilot)', 'Claude Sonnet 4.5 (copilot)']
 tools: [read, search]
 user-invocable: false
 ---
