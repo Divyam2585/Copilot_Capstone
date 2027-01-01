@@ -106,7 +106,7 @@ The orchestrator (`.github/agents/sdlc-orchestrator.agent.md`) checks each phase
 
 If a check fails because the specialist errored, called itself blocked on something it could fix, or left the artifact incomplete, the orchestrator calls it again with the exact failure. Each stage gets two retries (three attempts in all), and you're told about each one. If the last attempt fails, the pipeline stops and asks whether to try again, skip the stage, or abort.
 
-Some failures are not retried, because a second attempt would give the same result: a decision only you can make, a hook denial, `gh` reporting you are not signed in, and a denied or failed publish command. A change you ask for at a gate is a revision and doesn't use up a retry.
+Some failures are not retried, because a second attempt would give the same result: a decision only you can make, a hook denial, `gh` reporting you are not signed in, and a denied or failed publish command. A change you ask for at a gate is a revision and doesn't use up a retry. Each retry is recorded in `state.json` under `retries.<phase>`.
 
 ## Human approval gates
 
@@ -166,7 +166,7 @@ The orchestrator records each approval in the run's `state.json`, and hooks chec
 
 So `sdlc-architecture` needs phase 1 done, `sdlc-implementation` needs phases 1 to 4 done, `sdlc-pr` needs phases 1 to 7 done, and so on. A missing or empty artifact blocks just like an open gate.
 
-`state.json` holds `story_id`, `approvals` (the six gate keys above, each `true` or `false`), `publish_authorized` and `decisions`. The orchestrator edits it as described in "Run state and enforcement" in `.github/agents/sdlc-orchestrator.agent.md`: gates are approved in order, and a change request at a gate reopens that gate and every later one.
+`state.json` holds `story_id`, `approvals` (the six gate keys above, each `true` or `false`), `publish_authorized`, `decisions` and `retries` (per phase, the retries used and the last failure, so the two-retry limit survives a resume; the hooks do not read it). The orchestrator edits it as described in "Run state and enforcement" in `.github/agents/sdlc-orchestrator.agent.md`: gates are approved in order, and a change request at a gate reopens that gate and every later one.
 
 Two PowerShell hooks, run by `powershell.exe`, do the enforcing. They are registered for every tool call in `.github/hooks/sdlc-guards.json` (VS Code Copilot Chat) and `.github/hooks/sdlc-guards.cli.json` (Copilot CLI), and each script decides by tool name whether the call concerns it, so nothing depends on the host supporting hook matchers. They read both hosts' payloads (`tool_name`/`tool_input` in VS Code, `toolName`/`toolArgs` in the CLI) and find the project root from their own location. A denial is reported back to Copilot, which shows the reason to the model.
 

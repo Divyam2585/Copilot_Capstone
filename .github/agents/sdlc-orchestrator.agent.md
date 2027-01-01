@@ -52,9 +52,12 @@ Read `SDLC-PIPELINE.md` for the phases, gates and the stage checks used below. H
     "final": false
   },
   "publish_authorized": false,
-  "decisions": {}
+  "decisions": {},
+  "retries": {}
 }
 ```
+
+`retries` stays empty until a stage is retried. It then maps the phase (the subagent name without `sdlc-`, for example `planning`) to an object with `count` (retries used, 0 to 2) and `last_failure` (one line, no secrets). See "Retry after every stage".
 
 Then pick the story up in Jira: move it to In Progress (see "Jira status and comments").
 
@@ -69,6 +72,7 @@ Two hooks read the run state: `.github/hooks/workflow-guard.ps1` blocks a phase 
 | The user approves a gate | set `approvals.<gate>` to `true` (gates in order: `requirements`, `architecture`, `design-review`, `plan`, `review`, `final`) |
 | The user asks for changes at a gate, or you send work back to an earlier phase | re-run the phase, overwrite its artifact, set that gate, every later gate and `publish_authorized` to `false`, then ask again |
 | The user makes a decision (accepts a default, declines a finding, sets scope) | add `decisions.<key>` with a one-line text |
+| A stage check fails and you call the subagent again | set `retries.<phase>` to `{"count": <retries used so far>, "last_failure": "<one line>"}` before the retry |
 | Final gate: "Accept and raise PR" | set `approvals.final` and `publish_authorized` to `true` |
 | Final gate: "Accept but do not raise PR" | set `approvals.final` to `true` only |
 | The run finished, was abandoned, or the user switches story | delete `workflow-runs/.active` (the run folder stays as evidence) |
@@ -132,7 +136,7 @@ A Jira write that fails (not signed in, a transition the workflow does not offer
 When a subagent returns, check its work against the stage check for that phase in `SDLC-PIPELINE.md` before you save it or show anything to the user or open a gate.
 
 - If the check passes, save the artifact and go on to the gate.
-- If the subagent errored, said it was blocked on something it could fix, or returned an incomplete artifact, call the same subagent again with the exact failure. That is a retry. Allow two retries per stage, three attempts in all, and tell the user in one line each time ("Phase 4 failed its check: no task has a test approach. Retry 1 of 2.").
+- If the subagent errored, said it was blocked on something it could fix, or returned an incomplete artifact, call the same subagent again with the exact failure. That is a retry. Allow two retries per stage, three attempts in all, and tell the user in one line each time ("Phase 4 failed its check: no task has a test approach. Retry 1 of 2."). Record each retry in `state.json` under `retries.<phase>` (see the state table) before you call the subagent, and read `retries.<phase>.count` when you resume a run so the limit holds across sessions. A phase with no entry has used none. A change the user asks for at a gate is not a retry and is not recorded there.
 - A retry isn't for a missing user decision, a hook denial, `gh auth status` reporting you are not logged in, or a denied or failed publish command. Those won't change on a second try, so report them and stop.
 - If a user asks for changes at a gate, that's a revision, not a retry, and it doesn't count toward the two.
 - After the last retry fails, stop. Give the user each attempt's failure and ask whether to try again, skip the stage, or abort. Don't start the next phase.
