@@ -1,0 +1,30 @@
+{
+  "run_id": "20270101-150903-us-109",
+  "story_id": "US-109",
+  "approvals": {
+    "requirements": true,
+    "architecture": true,
+    "design-review": true,
+    "plan": true,
+    "review": true,
+    "final": true
+  },
+  "publish_authorized": true,
+  "decisions": {
+    "review-findings": "Code review F-1 to F-3 (all Low, advisory) accepted as is; no fixes requested",
+    "assumptions": "A-1 to A-4 accepted: count is all task rows, computed per request, GET only, total is a JSON integer",
+    "D-1": "Correct contract note: POST and PATCH on /count give 405, PUT and DELETE give 400 (framework default); no code change",
+    "D-2": "Add one count check to the Playwright API spec tests/e2e/task-api.spec.js",
+    "D-3": "F-2 to F-5 accepted as plan requirements"
+  },
+  "retries": {
+    "requirements": { "count": 0, "last_failure": "" },
+    "architecture": { "count": 0, "last_failure": "" },
+    "design-review": { "count": 0, "last_failure": "" },
+    "planning": { "count": 0, "last_failure": "" },
+    "implementation": { "count": 0, "last_failure": "" },
+    "code-review": { "count": 0, "last_failure": "" },
+    "verification": { "count": 0, "last_failure": "" },
+    "pr": { "count": 0, "last_failure": "" }
+  }
+}

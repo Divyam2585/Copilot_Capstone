@@ -1,5 +1,12 @@
 # Changelog
 
+## Add GET /api/tasks/count for the total number of tasks (US-109, Jira KAN-5)
+
+- Add `GET /api/tasks/count`, which returns `{"total": n}` with the number of all tasks, completed and open. It takes no parameters; any query parameter is ignored. The route sits next to `/stats` and `/recent` and takes precedence over `/{id}`.
+- Add the `TaskCount` record, `TaskService.count()` (read-only, uses `repository.count()`) and the `GET /count` route in `TaskController`. The change only adds code: existing endpoints, the UI, the schema and the dependencies are unchanged. Other methods on `/api/tasks/count` return a framework default error (405 for POST and PATCH, 400 for PUT and DELETE).
+- Add 3 cases to `TaskServiceTest`, the new `TaskCountApiTest` (11 tests) and one Playwright check; the JUnit total goes from 79 to 93 and the Playwright total from 13 to 14.
+- Document the endpoint in `README.md`, with an example response and the new test counts.
+
 ## Port the SDLC pipeline to GitHub Copilot
 
 - Make the `sdlc-orchestrator` agent the entry point of the pipeline and remove the `/sdlc` skill (`.github/skills/sdlc/SKILL.md`), which only forwarded to it. Select the agent and give it a Jira issue key; the docs, hook denial messages and `copilot-instructions.md` now say so. The artifact and PR templates stay in `.github/skills/sdlc/`.

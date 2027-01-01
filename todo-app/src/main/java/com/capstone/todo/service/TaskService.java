@@ -1,5 +1,6 @@
 package com.capstone.todo.service;
 
+import com.capstone.todo.dto.TaskCount;
 import com.capstone.todo.dto.TaskRequest;
 import com.capstone.todo.dto.TaskResponse;
 import com.capstone.todo.dto.TaskStats;
@@ -112,6 +113,11 @@ public class TaskService {
             byPriority.merge(t.getPriority(), 1L, Long::sum);
         }
         return new TaskStats(all.size(), completed, all.size() - completed, overdue, byPriority);
+    }
+
+    @Transactional(readOnly = true)
+    public TaskCount count() {
+        return new TaskCount(repository.count());
     }
 
     private Task find(Long id) {

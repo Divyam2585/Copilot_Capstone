@@ -81,3 +81,13 @@ test.describe('S5 statistics', () => {
     expect(stats).toMatchObject({ total: 2, completed: 1, pending: 1 });
   });
 });
+
+test.describe('S6 count', () => {
+  test('Count covers open and completed tasks', async ({ request }) => {
+    await request.post('/api/tasks', { data: { title: 'open' } });
+    await request.post('/api/tasks', { data: { title: 'done', completed: true } });
+    const res = await request.get('/api/tasks/count');
+    expect(res.status()).toBe(200);
+    expect(await res.json()).toEqual({ total: 2 });
+  });
+});

@@ -100,6 +100,28 @@ class TaskServiceTest {
     }
 
     @Test
+    void countIsZeroOnEmptyStore() {
+        assertEquals(0L, service.count().total());
+    }
+
+    @Test
+    void countIncludesCompletedAndOpenTasks() {
+        create("open 1", null, null, false);
+        create("open 2", null, null, false);
+        create("done", null, null, true);
+        assertEquals(3L, service.count().total());
+    }
+
+    @Test
+    void countFollowsCreateAndDelete() {
+        long before = service.count().total();
+        TaskResponse created = create("temp", null, null, false);
+        assertEquals(before + 1, service.count().total());
+        service.delete(created.id());
+        assertEquals(before, service.count().total());
+    }
+
+    @Test
     void missingTaskThrows() {
         assertThrows(TaskNotFoundException.class, () -> service.get(999_999L));
         assertThrows(TaskNotFoundException.class, () -> service.delete(999_999L));
