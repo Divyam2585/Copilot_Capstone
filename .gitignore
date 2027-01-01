@@ -1,0 +1,14 @@
+target/
+data/
+node_modules/
+.idea/
+# Editor settings stay local, except the MCP server list the pipeline needs
+.vscode/*
+!.vscode/mcp.json
+.DS_Store
+*.iml
+*.log
+test-results/
+playwright-report/
+# Pointer to the SDLC run in progress (the run folders themselves are committed as evidence)
+workflow-runs/.active

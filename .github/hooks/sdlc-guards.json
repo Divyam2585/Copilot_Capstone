@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .github/hooks/workflow-guard.ps1",
+        "timeout": 15
+      },
+      {
+        "type": "command",
+        "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .github/hooks/bash-guard.ps1",
+        "timeout": 15
+      }
+    ]
+  }
+}
