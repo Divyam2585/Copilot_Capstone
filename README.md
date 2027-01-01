@@ -28,8 +28,8 @@ Maven is not required; the Maven wrapper is included.
 ## Build and test
 
 ```powershell
-.\scripts\build.ps1        # compiles, runs 79 JUnit tests, builds todo-app/target/todo-app-0.0.1-SNAPSHOT.jar
-.\scripts\test-e2e.ps1     # runs 13 Playwright tests, HTML report in tests/playwright-report
+.\scripts\build.ps1        # compiles, runs 93 JUnit tests, builds todo-app/target/todo-app-0.0.1-SNAPSHOT.jar
+.\scripts\test-e2e.ps1     # runs 14 Playwright tests, HTML report in tests/playwright-report
 .\scripts\test-hooks.ps1   # runs 71 checks on the two hook guards with sample VS Code and Copilot CLI payloads
 ```
 
@@ -50,6 +50,7 @@ Open http://localhost:8080. Data is stored in `todo-app/data/` (H2 file database
 | GET | `/api/tasks?completed=&priority=&q=` | Filters combine with AND; sorted by due date, nulls last |
 | GET | `/api/tasks/stats` | total, completed, pending, overdue, byPriority |
 | GET | `/api/tasks/recent?limit=` | Most recently updated tasks first (equal `updatedAt`: higher id first), completed tasks included; default 5, `limit` 1 to 50; 400 for any other `limit` |
+| GET | `/api/tasks/count` | Total number of tasks, completed and open. No parameters (any are ignored). 200 `{"total": n}`. The app is single-user, so the count covers all tasks with no per-owner scoping |
 | GET | `/api/tasks/{id}` | 404 with JSON error if missing |
 | POST | `/api/tasks` | `title` required (max 100); `priority` LOW/MEDIUM/HIGH (default MEDIUM); optional `dueDate` |
 | PUT | `/api/tasks/{id}` | Replaces the task |
@@ -94,6 +95,12 @@ Example response of `GET /api/tasks/recent?limit=3` (captured from the running a
     "updatedAt": "2026-12-19T11:03:05.530934Z"
   }
 ]
+```
+
+Example response of `GET /api/tasks/count` (captured from the running app with the three sample tasks of `db/seed.sql` loaded):
+
+```json
+{"total":3}
 ```
 
 Errors: `{status, error, message, fieldErrors[]}`.

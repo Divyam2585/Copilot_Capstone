@@ -1,5 +1,6 @@
 package com.capstone.todo.controller;
 
+import com.capstone.todo.dto.TaskCount;
 import com.capstone.todo.dto.TaskRequest;
 import com.capstone.todo.dto.TaskResponse;
 import com.capstone.todo.dto.TaskStats;
@@ -45,6 +46,11 @@ public class TaskController {
     @GetMapping("/recent")
     public List<TaskResponse> recent(@RequestParam(required = false) String limit) {
         return service.recent(limit);
+    }
+
+    @GetMapping("/count")
+    public TaskCount count() {
+        return service.count();
     }
 
     @GetMapping("/{id}")
