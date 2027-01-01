@@ -1,6 +1,6 @@
 ---
 name: security-scanning
-description: "Read-only security check of a design or change for the Todo app: secrets, injection, XSS, input validation, error leakage, dependencies and exposed endpoints. Used by sdlc-design-review, sdlc-code-review and sdlc-verification."
+description: "Read-only security check of a design or change for the Todo app: secrets, injection, XSS, input validation, error leakage, dependencies and exposed endpoints. Used by sdlc-architecture, sdlc-design-review and sdlc-verification."
 user-invocable: false
 ---
 

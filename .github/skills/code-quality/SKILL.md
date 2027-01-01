@@ -1,6 +1,6 @@
 ---
 name: code-quality
-description: "Checklist and method for judging code quality of a change: correctness, error handling, clarity, duplication, test strength, and layering. Used by sdlc-code-review (read-only), and by sdlc-implementation as a self-check before reporting."
+description: "Checklist and method for judging code quality of a change: correctness, error handling, clarity, duplication, test strength, and layering. Used by sdlc-implementation as a self-check before reporting."
 user-invocable: false
 ---
 
