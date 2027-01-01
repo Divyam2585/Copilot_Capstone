@@ -14,7 +14,6 @@ You own SDLC Phase 8: PR preparation. You are the one artifact author besides th
 
 Input: the story ID, the run id, the proposed PR title (it must start with `[AI-Generated] `; if it does not, add the prefix), and the paths of `01-requirements.md` to `07-verification.md`.
 
-Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/documentation/SKILL.md`.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 ---
 name: test-case-generation
-description: "Derive test cases from acceptance criteria: normal path, validation, boundaries and error cases, mapped to the test layer (JUnit, Gherkin, Playwright). Used by sdlc-planning to define test approaches and by sdlc-implementation to write the tests."
+description: "Derive test cases from acceptance criteria and write or run them at the right layer: JUnit, API and Playwright UI tests. Used by sdlc-planning to define test approaches, by sdlc-implementation to write tests, and by sdlc-verification to run them."
 user-invocable: false
 ---
 
@@ -33,3 +33,20 @@ user-invocable: false
 
 - In a plan, give each task a short list of cases (name, layer, AC). In an implementation, write the code.
 - Do not invent cases for behavior the story excludes. Note any AC you could not make testable.
+
+## API tests
+
+- Java: `@SpringBootTest(webEnvironment = RANDOM_PORT)` with the JDK `HttpClient` (see `TaskApiTest`). Playwright: the `request` fixture in `tests/e2e/task-api.spec.js`.
+- For each endpoint check: success (status, content type, the fields that matter), one case per validation rule (400 with `fieldErrors[]`), unknown id (404), bad parameters (never a 500), filters and order with at least three items, a GET after each write, and no stack trace or SQL in an error body.
+- Assert on values, not on `contains` of a whole body.
+
+## UI tests
+
+- `tests/e2e/task-ui.spec.js`. Clear tasks through the API in `beforeEach`. Find elements by role, label or text first, then the existing ids and classes. Rely on `expect(...)` auto-waiting, never `waitForTimeout`.
+- Cover the user path and one failure path. Keep a test that creates a task titled `<img src=x onerror=alert(1)>` and expects the text to show literally.
+
+## Running
+
+- Java: `cd todo-app && ./mvnw --batch-mode test` (PowerShell: `.\mvnw.cmd -B test`).
+- Playwright: `scripts/build.ps1`, then `scripts/test-e2e.ps1` (jar on port 8081, in-memory database).
+- Report exact commands and counts. If a suite cannot run, report it as not run; never invent output. To check by hand, call the app on `localhost` only and stop only the process you started.

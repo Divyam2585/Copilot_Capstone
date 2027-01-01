@@ -12,7 +12,7 @@ This repository starts from the finished task-management enhancements: validatio
 | `db/` | Reference schema and sample data (H2) |
 | `tests/` | Gherkin features and Playwright suite |
 | `scripts/` | Build, run and E2E scripts (PowerShell) |
-| `.github/` | GitHub Copilot setup: orchestrator and phase subagents (`agents/*.agent.md`), the two PowerShell gate guards and their registration files (`hooks/`), the eight reusable skills (`skills/<name>/SKILL.md`), the artifact templates and PR template (`skills/sdlc/`), the one repository PRs go to (`publish.json`), and `copilot-instructions.md` |
+| `.github/` | GitHub Copilot setup: orchestrator and phase subagents (`agents/*.agent.md`), the two PowerShell gate guards and their registration files (`hooks/`), the five reusable skills (`skills/<name>/SKILL.md`), the artifact templates and PR template (`skills/sdlc/`), the one repository PRs go to (`publish.json`), and `copilot-instructions.md` |
 | `.vscode/mcp.json` | The `atlassian` MCP server that stories are read from |
 | `workflow-runs/` | One folder per orchestrator run (artifacts `01` to `08` and `state.json`), committed with the PR as evidence |
 | `SDLC-PIPELINE.md` | Phases, gates, retries and PR publishing |

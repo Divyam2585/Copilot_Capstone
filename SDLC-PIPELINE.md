@@ -15,7 +15,7 @@ This workspace packages the full eight-phase SDLC as GitHub Copilot custom agent
 | Jira connection | `.vscode/mcp.json` | The `atlassian` MCP server (see [mcp.md](mcp.md)) |
 | Run folder | `workflow-runs/<run-id>/` | One folder per story run: artifacts `01` to `08` and `state.json` (written by the orchestrator). Committed with the PR as evidence |
 | Run pointer | `workflow-runs/.active` (git-ignored) | Names the run in progress |
-| Reusable skills | `.github/skills/<name>/SKILL.md` | `story-analysis`, `test-case-generation`, `java-coding`, `api-testing`, `ui-automation`, `code-quality`, `security-scanning`, `documentation`. Each phase subagent reads the ones it needs (see its `Skills:` line); the orchestrator does not use them |
+| Reusable skills | `.github/skills/<name>/SKILL.md` | `story-analysis`, `test-case-generation`, `java-coding`, `code-quality`, `security-scanning`. Each phase subagent reads the ones it needs (see its `Skills:` line); the orchestrator does not use them |
 | Artifact formats | `.github/skills/sdlc/artifact-templates.md` | What each phase's artifact contains |
 
 The orchestrator must run in the main chat session: subagents cannot launch other subagents or ask you the approval questions.

@@ -14,7 +14,7 @@ You own SDLC Phase 7: verification. Return the artifact as text; the orchestrato
 
 Input: the story ID, the run id, and the paths of `01-requirements.md`, `04-plan.md`, `05-implementation.md` and `06-code-review.md`.
 
-Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/api-testing/SKILL.md`, `.github/skills/ui-automation/SKILL.md`, `.github/skills/security-scanning/SKILL.md`.
+Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/test-case-generation/SKILL.md`, `.github/skills/security-scanning/SKILL.md`.
 
 ## Steps
 

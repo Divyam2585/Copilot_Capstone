@@ -14,7 +14,7 @@ You own SDLC Phase 5: implementation.
 
 Input: the story ID, the run id, the path of the approved `04-plan.md` with `01-requirements.md` to `03-design-review.md` for context, and which tasks to do. On a rework pass you also receive code-review findings to fix.
 
-Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/java-coding/SKILL.md`, `.github/skills/test-case-generation/SKILL.md`, `.github/skills/api-testing/SKILL.md`, `.github/skills/ui-automation/SKILL.md`, `.github/skills/documentation/SKILL.md`, `.github/skills/code-quality/SKILL.md`.
+Skills: before you start, read each of these with your file-read tool and follow it where it applies: `.github/skills/java-coding/SKILL.md`, `.github/skills/test-case-generation/SKILL.md`, `.github/skills/code-quality/SKILL.md`.
 
 ## Steps
 
